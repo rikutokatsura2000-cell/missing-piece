@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missing Piece</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,600;0,700;1,800&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  the company site's voice in English: calm, direct, a coach talking to a family
+   IDEA   a match analysis board: pitch diagram on top, then the report sheet the family receives
+   PICTURE a top-down pitch showing a No. 6 between two forwards, scan cones, pass weights
+   COLOUR charcoal #3a3932, sand #f4efe8, white, tan #bcad99; report green #00c95c only inside the pitch and report
+   TYPE   Poppins italic 800 for the big section words, Zen Kaku Gothic New for text
+   LAYOUT title across the top, pitch full width under it; sections alternate white and sand on a diagonal */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#22211d);--sand:light-dark(#f4efe8,#2c2b26);--ink:light-dark(#3a3932,#eeeae3);--mute:light-dark(#6d6a60,#b4afa5);--char:#3a3932;--tan:#bcad99;--card:light-dark(#ffffff,#33322c);--line:light-dark(#e2dcd2,#46443c);--g:#00c95c;--gd:light-dark(#14633a,#7fe0a8);--pitch:#1f6b43;--pitch2:#237a4c}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.8 "Zen Kaku Gothic New","Hiragino Sans",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-weight:700;line-height:1.3;margin:0;text-wrap:balance}
+p{margin:0 0 1em}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 22px;border-radius:4px;font-weight:700;font-size:15px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn.tan{background:var(--tan);color:#3a3932}
+.btn.white{background:#fff;color:#3a3932}
+.btn.dark{background:var(--char);color:#fff}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+header{position:sticky;top:0;z-index:20;background:var(--char);color:#fff}
+.hd{display:flex;align-items:center;gap:20px;padding:14px max(5vw,16px);flex-wrap:wrap}
+.hd nav{display:flex;gap:22px;margin-left:auto;font-size:14px;flex-wrap:wrap}
+.hd nav a{text-decoration:none;opacity:.9}
+.hd nav a:hover{opacity:1;text-decoration:underline}
+.hero{background:linear-gradient(172deg,var(--sand) 62%,var(--bg) 62.2%);padding-bottom:clamp(40px,6vw,80px)}
+.hero h1{font:italic 800 clamp(34px,4.6vw,58px)/1.08 Poppins,sans-serif;letter-spacing:-.02em;max-width:18ch}
+.tag{display:inline-block;background:var(--char);color:#fff;font:italic 700 clamp(15px,1.8vw,20px)/1.3 Poppins,sans-serif;padding:10px 18px;transform:rotate(-3deg);margin:20px 0 4px}
+.herotop{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:28px}
+.herotop .lead{font-size:17px;margin:0 0 18px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.pitchbox{position:relative;border-radius:8px;overflow:hidden;box-shadow:0 10px 30px rgba(40,38,30,.18)}
+.pitchbox svg{display:block;width:100%;height:auto}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:18px}
+.keys div{background:var(--card);padding:12px 16px;font-size:14px;line-height:1.6}
+.keys b{display:block;font-size:15px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.sh{margin-bottom:clamp(28px,4vw,48px)}
+.sh small{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:700}
+.sh small::before{content:"";width:72px;height:1px;background:currentColor}
+.big{font:italic 800 clamp(48px,9vw,112px)/1 Poppins,sans-serif;letter-spacing:-.02em;background:linear-gradient(100deg,#55544c,#a9a69c 55%,#55544c);-webkit-background-clip:text;background-clip:text;color:transparent;margin:6px 0 14px}
+.sh h3{font-size:clamp(22px,2.6vw,30px)}
+.sand{background:var(--sand)}
+.diag{background:linear-gradient(176deg,var(--bg) 34%,var(--sand) 34.2%)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.svc{background:var(--card);border-radius:6px;padding:26px 28px;border:1px solid var(--line)}
+.svc h4{font:700 19px/1.4 "Zen Kaku Gothic New",sans-serif;margin:0 0 8px}
+.svc p{margin:0;color:var(--mute);font-size:15.5px}
+.care{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:28px;align-items:center;margin-top:24px;background:var(--char);color:#f4efe8;border-radius:6px;padding:26px 30px}
+.care h4{font:italic 800 26px/1.15 Poppins,sans-serif;margin:0}
+.care p{margin:0;font-size:15.5px}
+.rep{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.sheet{background:#fff;color:#1c2a2e;border-radius:6px;overflow:hidden;box-shadow:0 14px 40px rgba(40,38,30,.18);font-size:14px;line-height:1.55}
+.sheet .top{background:#062a1c;color:#fff;padding:18px 22px}
+.sheet .pill{display:inline-block;background:var(--g);color:#062a1c;border-radius:20px;padding:2px 12px;font-weight:700;font-size:13px}
+.sheet .nm{font:800 28px/1.2 Poppins,sans-serif;margin:8px 0 2px}
+.sheet .meta{font-size:13px;opacity:.85}
+.sheet .bd{padding:18px 22px}
+.sheet h5{font:700 16px/1.3 Poppins,sans-serif;margin:0 0 10px;color:#14633a}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:10px}
+.ba div{border-radius:6px;padding:10px 12px}
+.ba .bf{background:#f0f2f1}
+.ba .af{background:#f1faf4;border:2px solid var(--g)}
+.ba i{font-style:normal;font-size:12px;font-weight:700;color:#5d6b6f;display:block}
+.ba b{display:block;font-size:14px}
+.fig{position:relative;height:320px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{paint-order:stroke;stroke:#fff;stroke-width:4px}
+.cap{font-size:13px;color:#5d6b6f;margin:4px 0 0}
+.list{margin:0;padding:0;list-style:none}
+.list li{padding:14px 0;border-top:1px solid var(--line)}
+.list li:last-child{border-bottom:1px solid var(--line)}
+.list b{display:block;font-size:16.5px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s}
+.step{background:var(--card);border-radius:6px;padding:24px 22px;border:1px solid var(--line)}
+.step em{font:italic 800 15px Poppins,sans-serif;color:var(--tan);font-style:italic}
+.step h4{font-size:18px;margin:4px 0 8px;line-height:1.4}
+.step p{font-size:15px;color:var(--mute);margin:0}
+.tests{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tests span{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:6px 12px;font-size:14px}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.case .q{font-size:clamp(20px,2.2vw,26px);font-weight:700;line-height:1.55}
+.row{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 4.5em;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.row .tr{height:10px;background:var(--line);border-radius:6px;position:relative}
+.row .tr span{position:absolute;inset:0 auto 0 0;background:var(--tan);border-radius:6px}
+.row .tr span.a{background:var(--g)}
+.row .v{white-space:nowrap;text-align:right;font-weight:700}
+.coach{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.badge{aspect-ratio:4/5;border-radius:8px;background:linear-gradient(160deg,#4a4940,#2a2924);color:#f4efe8;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;position:relative;overflow:hidden}
+.badge .n{position:absolute;right:-10px;top:-30px;font:italic 800 200px/1 Poppins,sans-serif;color:rgba(255,255,255,.07)}
+.badge b{font:italic 800 26px/1.1 Poppins,sans-serif}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:20px}
+.facts div{background:var(--card);padding:14px 16px;font-size:14px;line-height:1.55}
+.facts b{display:block;font:italic 800 20px/1.2 Poppins,sans-serif}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
+label{display:block;font-size:14px;font-weight:700}
+input,textarea,select{display:block;width:100%;margin-top:6px;font:16px/1.4 inherit;font-family:inherit;padding:12px 14px;border:1px solid #bcb5a8;border-radius:4px;background:var(--card);color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+.full{grid-column:1/-1}
+#note{display:none;margin-top:14px;background:var(--card);border-left:4px solid var(--tan);padding:12px 16px;font-size:15px}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,56px)}
+footer{background:var(--char);color:#d8d3c9;padding:36px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+html[lang=ja] .hero h1{font:700 clamp(30px,3.8vw,48px)/1.35 "Zen Kaku Gothic New",sans-serif;letter-spacing:0;max-width:13em}
+html[lang=ja] .price .amt{font-family:"Zen Kaku Gothic New",sans-serif;font-style:normal}
+.wm{display:inline-flex;align-items:center;gap:10px;font:italic 800 24px/1 Poppins,sans-serif;color:#fff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.wm small{display:block;font:500 12px/1.2 "Zen Kaku Gothic New",sans-serif;letter-spacing:.02em;opacity:.8;margin-top:3px}
+.pz{width:30px;height:30px;flex:none}
+footer .wm{font-size:20px}
+.why1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:start;padding-bottom:28px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+.why1 h3{font-size:clamp(26px,3.2vw,40px);line-height:1.25}
+.why1 p{font-size:17px;margin:0}
+.why em,.why1 em{display:block;font:italic 800 34px/1 Poppins,sans-serif;color:var(--tan);margin-bottom:8px}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.why h4{font-size:18px;line-height:1.45;margin:0 0 8px}
+.why p{font-size:15px;color:var(--mute);margin:0}
+@media(max-width:900px){.why1{grid-template-columns:minmax(0,1fr)}.why{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.why{grid-template-columns:minmax(0,1fr)}}
+.trend{width:100%;border-collapse:collapse;font-size:14px}
+.trend th,.trend td{padding:6px 8px;border-bottom:1px solid #e3e9ea;text-align:right}
+.trend th:first-child,.trend td:first-child{text-align:left}
+.trend .up{color:#14633a;font-weight:800}
+.carebox{background:#fffbe3;border:1px solid #f0e4a6;border-radius:6px;padding:10px 12px}
+.carebox p{margin:0;font-size:13.5px}
+.story{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:3px solid var(--char)}
+.story>div{padding:20px 22px 8px 0;border-right:1px solid var(--line);margin-right:22px}
+.story>div:last-child{border-right:0;margin-right:0}
+.story em{display:block;font:italic 800 22px/1.2 Poppins,sans-serif;margin-bottom:8px}
+.story p{font-size:15.5px;margin:0}
+.slim{padding-block:28px}
+.voices{display:flex;gap:24px;align-items:baseline;flex-wrap:wrap}
+.voices h4{font:italic 800 22px/1.2 Poppins,sans-serif;margin:0}
+.voices p{margin:0;color:var(--mute)}
+.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:24px}
+.stage em{font:italic 800 15px Poppins,sans-serif;color:var(--tan)}
+.stage h4{font-size:18px;margin:4px 0 8px;line-height:1.45}
+.stage p{font-size:15px;color:var(--mute);margin:0}
+.study{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,56px)}
+@media(max-width:900px){.story{grid-template-columns:repeat(2,minmax(0,1fr))}.story>div:nth-child(2){border-right:0}.stages,.study{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.story{grid-template-columns:minmax(0,1fr)}.story>div{border-right:0;margin-right:0}}
+@media(min-width:901px){.rep>div:last-child{position:sticky;top:100px}}
+.lang{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6);min-height:40px;padding:6px 14px;font-size:14px}
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.price{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:26px 26px 24px}
+.price h4{font-size:17px;margin:0 0 6px}
+.price .amt{font:italic 800 clamp(34px,4vw,46px)/1.1 Poppins,sans-serif;white-space:nowrap}
+.price .per{font-size:14px;color:var(--mute);margin-bottom:12px}
+.price p{font-size:15px;color:var(--mute);margin:0}
+.price.main{border:2px solid var(--char)}
+.wa{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:26px 28px}
+.wa ul{margin:0 0 20px;padding-left:1.2em}
+.wa li{margin-bottom:6px}
+.btn.wab{background:#25d366;color:#0b3d22;font-size:16px;min-height:52px;padding:12px 28px}
+.float{position:fixed;right:18px;bottom:18px;z-index:30;background:#25d366;color:#0b3d22;border-radius:30px;padding:12px 22px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+@media(max-width:900px){.prices{grid-template-columns:minmax(0,1fr)}.herotop,.rep,.case,.contact,.coach{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}.badge{aspect-ratio:auto;min-height:200px}}
+@media(max-width:600px){.hd nav{display:none}.grid2,.steps,.ba,form,.facts{grid-template-columns:minmax(0,1fr)}.care{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) 4.5em}.row .tr{grid-column:1/-1;grid-row:2}.lbl{display:none}.float{left:16px;right:16px;text-align:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ball{display:none}}
+</style>
+</head>
+<body>
+<header><div class="hd">
+<a class="wm" href="#"><svg class="pz" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4a2.5 2.5 0 1 1 5 0h4v4a2.5 2.5 0 1 1 0 5v4h-4a2.5 2.5 0 1 0-5 0H4v-4a2.5 2.5 0 1 0 0-5z" fill="#bcad99"/></svg><span>Missing Piece<small>by Rikuto Katsura</small></span></a>
+<nav><a href="#report" data-ja="報告書">Reports</a><a href="#case" data-ja="事例">Case</a><a href="#flow" data-ja="進め方">How it works</a><a href="#coach" data-ja="コーチ">Coach</a><a href="#faq" data-ja="質問">FAQ</a><a href="#price" data-ja="料金">Pricing</a></nav>
+<button class="btn lang" id="lang" type="button" aria-label="Switch language">日本語</button>
+<a class="btn tan" href="#contact" data-ja="お問い合わせ">Contact</a>
+</div></header>
+
+<section class="band hero"><div class="wrap">
+<div class="herotop">
+<div>
+<h1 data-ja="練習メニューは探せば見つかる。足りないものを言えるコーチは、なかなかいない。">Drills are easy to find. Knowing what your player is missing is not.</h1>
+<span class="tag" data-ja="元・世代別日本代表（U-14〜U-18）">Former Japan youth international, U-14 to U-18</span>
+</div>
+<div>
+<p class="lead" data-ja="試合を1本送ってください。いま何が足りないのか、なぜなのかをお伝えし、ビデオ通話で直して、図解の報告書と自宅メニューをお返しします。そのあとは毎週、本当に変わっているかを一緒に確かめます。">Send me a match. I'll tell you what is holding your player back and why, coach it on a video call, and send back an illustrated report with a home plan. Then we check every week that it is actually changing.</p>
+<div class="ctas"><a class="btn dark" href="#contact" data-ja="まずは相談する">Book an intro call</a><a class="btn white" href="#report" data-ja="報告書の見本を見る">See a sample report</a></div>
+</div>
+</div>
+<div class="pitchbox">
+<svg viewBox="0 0 1000 440" role="img" aria-label="Pitch diagram: a holding midfielder stands between two opposing forwards, forms a triangle with the centre-backs, scans before the ball arrives, and plays a firm pass forward and a soft pass back.">
+<defs>
+<pattern id="mow" width="100" height="440" patternUnits="userSpaceOnUse"><rect width="50" height="440" fill="var(--pitch)"/><rect x="50" width="50" height="440" fill="var(--pitch2)"/></pattern>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker>
+<marker id="ahs" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#bfe7cf"/></marker>
+<radialGradient id="cone" cx="0" cy=".5" r="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<g id="pl"><ellipse cx="0" cy="20" rx="16" ry="5" fill="#000" opacity=".25"/><circle r="17"/><circle r="17" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/></g>
+</defs>
+<rect width="1000" height="440" fill="url(#mow)"/>
+<g fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.5">
+<rect x="20" y="20" width="960" height="400"/><line x1="500" y1="20" x2="500" y2="420"/><circle cx="500" cy="220" r="62"/>
+<rect x="20" y="110" width="120" height="220"/><rect x="20" y="170" width="44" height="100"/>
+<rect x="860" y="110" width="120" height="220"/><rect x="936" y="170" width="44" height="100"/>
+</g>
+<path d="M330 220 L470 120 A170 170 0 0 1 470 320 Z" fill="url(#cone)"/>
+<path d="M330 220 L200 120 A170 170 0 0 0 200 320 Z" fill="url(#cone)" opacity=".6"/>
+<g stroke="#fff" stroke-dasharray="6 6" stroke-width="2" stroke-opacity=".8"><line x1="330" y1="220" x2="180" y2="140"/><line x1="330" y1="220" x2="180" y2="300"/><line x1="180" y1="140" x2="180" y2="300"/></g>
+<path d="M348 214 C430 190 520 160 610 150" fill="none" stroke="#fff" stroke-width="6" marker-end="url(#ah)"/>
+<path d="M314 228 C270 250 230 280 196 296" fill="none" stroke="#bfe7cf" stroke-width="3" stroke-dasharray="3 7" stroke-linecap="round" marker-end="url(#ahs)"/>
+<g fill="#e8892b"><use href="#pl" x="380" y="135"/><use href="#pl" x="380" y="305"/></g>
+<g fill="#f4efe8"><use href="#pl" x="180" y="140"/><use href="#pl" x="180" y="300"/><use href="#pl" x="630" y="150"/></g>
+<g fill="var(--g)"><use href="#pl" x="330" y="220"/></g>
+<text x="330" y="227" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="20" fill="#062a1c">6</text>
+<circle class="ball" r="7" fill="#fff"><animateMotion dur="3.2s" repeatCount="indefinite" path="M348 214 C430 190 520 160 610 150"/></circle>
+<g font-family="Poppins,sans-serif" font-size="17" font-weight="700" fill="#fff" class="lbl">
+<text x="380" y="370" text-anchor="middle" data-ja="相手FW2人の間に立つ">Between the two forwards</text>
+<text x="640" y="118" data-ja="縦は足元へ強く">Firm pass into feet</text>
+<text x="40" y="400" data-ja="CBへ戻すパスは弱く">Soft ball back to the centre-back</text>
+<text x="210" y="70" data-ja="ボールが来る前に首を振る">Check the shoulder before the ball comes</text>
+</g>
+</svg>
+</div>
+<div class="keys">
+<div data-ja="&lt;b&gt;&lt;span class=&quot;dot&quot; style=&quot;background:var(--g)&quot;&gt;&lt;/span&gt;立ち位置&lt;/b&gt;FWの間に立ち、CBと三角形をつくる"><b><span class="dot" style="background:var(--g)"></span>Where you stand</b>Between their forwards, a triangle with your centre-backs</div>
+<div data-ja="&lt;b&gt;体の向き&lt;/b&gt;ボールと前の両方が見えるように体を開く"><b>Which way you face</b>Body open to the ball and the field ahead</div>
+<div data-ja="&lt;b&gt;何を見たか&lt;/b&gt;首を振るだけでなく、空いていた味方とスペースを言えること"><b>What you saw</b>Not just a head turn: who was free, where the space was</div>
+<div data-ja="&lt;b&gt;パスの強弱&lt;/b&gt;前へは速く、戻すときは弱く"><b>How hard you pass</b>Fast into feet going forward, softer going back</div>
+</div>
+</div></section>
+
+<section class="band diag" id="report"><div class="wrap">
+<div class="sh"><small data-ja="報告書">The report</small><div class="big">REPORT</div><h3 data-ja="毎回のセッションのあとに、これが届きます。">This is what you get after every session.</h3></div>
+<div class="rep">
+<div class="sheet" aria-label="Sample page from a lesson report">
+<div class="top"><span class="pill" data-ja="レッスンレポート · 6日目">Lesson report · Day 6</span><div class="nm">Player A</div><div class="meta" data-ja="約85分 · 現地グラウンド · コーチ 桂 陸人">About 85 min · Local pitch · Coach Rikuto Katsura</div></div>
+<div class="bd">
+<h5 data-ja="今日よくなったこと">What improved today</h5>
+<div class="ba"><div class="bf" data-ja="&lt;i&gt;はじめ&lt;/i&gt;前の日は体を開けず、右へのボールが流れていた。"><i>At first</i>The day before, he didn't open his body, so balls to the right side drifted.</div><div class="af" data-ja="&lt;i&gt;指導のあと&lt;/i&gt;&lt;b&gt;右へのロングパスが届いた&lt;/b&gt;体を開き、落とす場所を決めてから蹴れた。"><i>After coaching</i><b>Long pass to the right reached the target</b>Opened up and picked the landing spot before striking.</div></div>
+<div class="ba"><div class="bf" data-ja="&lt;i&gt;はじめ&lt;/i&gt;ボールを先に動かし、後ろの相手に取られた。"><i>At first</i>He moved the ball first, and the defender behind him took it.</div><div class="af" data-ja="&lt;i&gt;指導のあと&lt;/i&gt;&lt;b&gt;体が先、そして前を向く&lt;/b&gt;早めに重心を移し、左足で踏ん張って、ボールは相手から遠い側へ。"><i>After coaching</i><b>Body first, then face forward</b>Weight shifted early, braced on the left foot, ball on the far side.</div></div>
+<h5 style="margin-top:16px" data-ja="今の力：6番に必要な力">Current level: what a No. 6 needs</h5>
+<div class="fig" id="radar"><svg></svg></div>
+<p class="cap" data-ja="5＝今のカテゴリの試合で武器になる · 3＝練習ではできる · 1＝これから">5 = a weapon in matches at his level · 3 = can do it in practice · 1 = still to come</p>
+<h5 style="margin-top:16px" data-ja="点数の推移">Scores so far</h5>
+<table class="trend"><thead><tr><th data-ja="要素">Skill</th><th>Day 2</th><th>Day 3</th><th>Day 6</th></tr></thead><tbody>
+<tr><td data-ja="ロングキック">Long kick</td><td>3</td><td>3</td><td class="up">4</td></tr>
+<tr><td data-ja="浮き球のトラップ">Controlling a high ball</td><td>2</td><td class="up">3</td><td>3</td></tr>
+</tbody></table>
+<h5 style="margin-top:16px" data-ja="今日のからだのケア">Body care for tonight</h5>
+<div class="carebox"><p data-ja="チューブはボールを蹴る前に。横に開く・後ろへ引く、左右10回×3。練習のあとは膝を15分冷やす（20分を超えない）。数日たっても痛むときは休んで、スポーツを診る整形外科へ。">Resistance band, before kicking: side steps and back kicks, 10 × 3 each leg. Ice the knee for 15 minutes after practice, never more than 20. If the knee still hurts in a few days, rest and see a sports orthopedic doctor.</p></div>
+</div>
+</div>
+<div>
+<p data-ja="名前を伏せた実際の報告書です。何を見て、何が変わって、今夜何をすればいいのかが分かる。それが決め手になったと言われます。">A real report, with the name removed. Families tell us this is what convinced them: they could see exactly what was looked at, what changed, and what to do tonight.</p>
+<ul class="list">
+<li><span data-ja="&lt;b&gt;ビフォー・アフター&lt;/b&gt;練習した要素ごとに、最初どうだったか、指導のあと何が変わったか。"><b>Before and after, side by side</b>Each thing we worked on, written as what happened at first and what changed after coaching.</span></li>
+<li><span data-ja="&lt;b&gt;続いていく点数&lt;/b&gt;2つのレーダーチャートと点数の表を毎回書き足すので、何か月かの伸びが見えます。"><b>Scores that carry over</b>Two radar charts and a score table that grow with each session, so progress is visible over months.</span></li>
+<li><span data-ja="&lt;b&gt;次にやること&lt;/b&gt;次の回までに取り組むことを、選手が一人で読める言葉で。"><b>Next focus</b>What to work on before the next session, written so a player can read it alone.</span></li>
+<li><span data-ja="&lt;b&gt;その日のからだのケア&lt;/b&gt;蹴った量や走った量に合わせて、チューブ・アイシング・ストレッチを選びます。"><b>Body care for that day</b>Band work, icing and stretches, picked for how much the player kicked and ran.</span></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="case"><div class="wrap">
+<div class="sh"><small data-ja="最近の事例">A recent case</small><div class="big">CASE</div><h3 data-ja="アメリカに住むU14の選手。">A U14 player living in the US.</h3></div>
+<div class="story">
+<div><em>Diagnosis</em><p data-ja="練習メニューを渡してくれるコーチはいました。必要だったのは、何が足りないかを言ってくれる人。受ける前の体の向きと、1対1の守備でした。">Plenty of coaches had given him drills. What he needed was someone to say what was missing: how he set his body before receiving, and how he defended one on one.</p></div>
+<div><em>Position</em><p data-ja="10番とFWをやってきて、中盤が自分の場所か迷っていました。視野と短いパスがなぜ6番に向くのかを説明し、のちにクラブのコーチの評価も同じ方向を向きました。">He had played No. 10 and striker and wasn't sure midfield was his place. I explained why his vision and short passing fit No. 6. His club coach's feedback later pointed the same way.</p></div>
+<div><em>Two days</em><p data-ja="ファーストタッチは2日ほどで形になりました。言われたことが、次の日にはプレーに出ていました。">His first touch took shape in about two days. What he was told one day showed up in his play the next.</p></div>
+<div><em>On his own</em><p data-ja="週の終わりには、言われなくても練習の映像を見返すように。その後、トーナメントで6番として出場しています。">By the end of the week he was rewatching his own video after practice without being asked. He has since played No. 6 in a tournament.</p></div>
+</div>
+</div></section>
+
+<section class="band sand slim" id="voices"><div class="wrap voices">
+<h4 data-ja="保護者の声">From parents</h4>
+<p data-ja="ご家族の了解をいただいてから掲載します。準備中です。">We are asking families for permission before sharing their words here.</p>
+</div></section>
+
+<section class="band diag" id="flow"><div class="wrap">
+<div class="sh"><small data-ja="進め方">How it works</small><div class="big">FLOW</div><h3 data-ja="離れていても大丈夫。こう進めます。">Far away is not a problem. This is how it runs.</h3></div>
+<div class="stages">
+<div class="stage"><em data-ja="ステップ1">Stage 1</em><h4 data-ja="試合映像をオンラインで評価">Match video, assessed online</h4><p data-ja="最近の試合を1〜2本送ってください。はじめの面談で、うまくいっていること、足りないもの、合うポジションをお伝えします。">Send one or two recent matches. On an intro call I go through what I saw: what is working, what is missing, and which position fits.</p></div>
+<div class="stage"><em data-ja="ステップ2">Stage 2</em><h4 data-ja="現地で数日間の集中指導">A few days of intensive coaching on site</h4><p data-ja="必要なときは現地に行き、数日間毎日練習して、毎晩報告書を書きます。日程と費用はご相談のうえ決めます。">When it makes sense, I come to you for several days of daily training, with a report every night. Dates and costs are worked out together.</p></div>
+<div class="stage"><em data-ja="ステップ3">Stage 3</em><h4 data-ja="帰国後はオンラインで週2回">Online follow-up, twice a week</h4><p data-ja="試合映像とビデオ通話のレッスン、毎回の報告書、毎日の自宅メニューと日曜のチェック。公園での測定を月1回くり返します。">Match video and live sessions on video call, a report after each one, a daily home menu and a Sunday check-in. Baseline tests in a park, repeated monthly.</p></div>
+</div>
+<div class="tests" aria-label="Baseline tests"><span data-ja="壁当てインステップ（左右）">Instep strikes off a wall, both feet</span><span data-ja="ヘディング">Headers back to target</span><span data-ja="1対1の守備">1v1 defending</span><span data-ja="浮き球のトラップ">Controlling a high ball</span><span data-ja="ロングキック">Long kicks to a target</span><span data-ja="ダイレクトパス">One-touch passes</span><span data-ja="枠内シュート">Shots on target</span><span data-ja="受ける前10秒の首振り回数（試合映像）">Scans in the 10 seconds before receiving, from match video</span></div>
+<div class="grid2" style="margin-top:32px">
+<div class="svc"><h4 data-ja="試合映像の分析">Match video breakdown</h4><p data-ja="プレーが決まった場面で映像を止めます。ボールが来る前にどこに立っていたか、体はどちらを向いていたか、首を振れていたか、パスの強さはどうだったか。守備も同じように見ます。詰める速さ、どちらの足を切ったか、足を出さずに体を入れられたか。">We stop the video where the play was decided. Where were you before the ball arrived, which way was your body facing, did you look over your shoulder, how hard did you hit the pass. Defending gets the same attention: how quickly you close down, which foot you cut off, whether you get your body in or reach in with a leg.</p></div>
+<div class="svc"><h4 data-ja="ビデオ通話でのレッスン">Live lessons on video call</h4><p data-ja="週2回。多くの回は映像を一緒に見ます。家の裏のターフや壁の前にスマホを置いて、練習をその場で見て次の1本で直す回もあります。試合の読み方や、緊張との付き合い方を話す回も入れます。">Twice a week. Most sessions go through your clips together. Some happen with your phone propped up next to the backyard turf or a wall, so I can watch you train and fix things on the next rep. A few are about reading the game and handling nerves.</p></div>
+<div class="svc"><h4 data-ja="毎回の図解レポート">An illustrated report after each session</h4><p data-ja="ピッチの図、練習した要素ごとのビフォー・アフター、回をまたいで続くレーダーチャートが入ったPDFです。保護者の方も同じものを読めます。英語と日本語で作れます。">A PDF with pitch diagrams, a before-and-after for each thing you worked on, and radar charts that carry over from one session to the next. Parents read the same report, in English or Japanese.</p></div>
+<div class="svc"><h4 data-ja="体に合わせて変わる毎日のメニュー">A daily menu that changes with you</h4><p data-ja="1日30分ほど。縄跳び、チューブ、壁パス、トラップの的当て、体幹。毎週日曜にチェック表の写真を送ってもらい、試合の量と体の状態を見てメニューを組み直します。">About 30 minutes a day: skipping, resistance band work, wall passing, first-touch targets, core. Each Sunday you send a photo of your weekly check sheet, and the menu gets rebuilt around how much you played and how your body feels.</p></div>
+</div>
+<div class="care"><h4 data-ja="成長期の体を最優先に。">Growing bodies come first.</h4><p data-ja="この年代は、ロングキックやシュートの数が多いと膝や内ももに負担がかかります。蹴る本数を管理し、アイシングとストレッチをメニューに入れます。痛みが続くときは練習を休み、スポーツを診る整形外科へ。チームの基準があればそちらを優先します。">Long kicking and lots of shooting put a load on the knees and inner thighs at this age. We keep the number of kicks in check, build icing and stretching into the menu, and if pain hangs around we say stop and see a sports orthopedic doctor. If your club has its own rules, those come first.</p></div>
+</div></section>
+
+<section class="band" id="school"><div class="wrap study">
+<div><div class="sh"><small data-ja="サッカーと勉強">Football and school</small><div class="big">BOTH</div></div></div>
+<div>
+<h3 style="font-size:clamp(22px,2.6vw,30px);margin-bottom:14px" data-ja="サッカーの時間を増やすだけではない。">Not just more hours of football.</h3>
+<p data-ja="多くのご家庭は、サッカーと同じくらい大学進学も考えています。練習を増やす余裕はないので、上のレベルの本物の基準に向けて、短い時間で効く中身にしています。">Many families are planning for strong universities as well as football. There isn't time to just add practice, so every session is built to make a short time count, aimed at the real standard of the level above.</p>
+<p data-ja="選手は、自分のプレーを見て、何が起きたかを言葉にし、次の1本で直すことを覚えます。この考える習慣は、教室でも役に立ちます。">Players also learn to watch their own game, say what happened and fix it on the next try. That habit of thinking is useful in a classroom too.</p>
+</div>
+</div></section>
+
+<section class="band diag" id="coach"><div class="wrap">
+<div class="sh"><small data-ja="コーチ">Your coach</small><div class="big">COACH</div></div>
+<div class="coach">
+<div class="badge"><span class="n">10</span><b>Rikuto Katsura</b><span data-ja="サッカーコーチ">Football coach</span></div>
+<div>
+<h3 style="font-size:clamp(22px,2.6vw,30px);margin-bottom:14px" data-ja="プロにはなれなかった。だから、一人ひとりの進路を本気で一緒に考える。">I didn't make it as a pro. That is why I think hard about each player's path.</h3>
+<p data-ja="サンフレッチェ広島のユースで10番をつけ、U-14からU-18まで世代別の日本代表でプレーし、順天堂大学に進みました。病気でプロへの道は断念しています。">I wore No. 10 in Sanfrecce Hiroshima's youth team and played for Japan's national youth teams from U-14 to U-18, then went on to Juntendo University. Illness ended my path to the pros.</p>
+<p data-ja="ユースの一番上の景色も、そこから届かなかったときの気持ちも知っています。だから結果の約束はしません。選手がどこで活きるかを一緒に見つけ、サッカー、勉強、その先の進路まで、家族と一緒に考えます。">I know what the top of youth football looks like, and what it feels like when it doesn't work out. So I don't sell a promised result. I help a player find where they fit, and help the family think through football, school and what comes after, together.</p>
+<div class="facts">
+<div><span data-ja="&lt;b&gt;U-14〜U-18&lt;/b&gt;世代別日本代表"><b>U-14 to U-18</b>Japan national youth teams</span></div>
+<div><span data-ja="&lt;b&gt;No. 10&lt;/b&gt;サンフレッチェ広島ユース"><b>No. 10</b>Sanfrecce Hiroshima youth</span></div>
+<div><span data-ja="&lt;b&gt;順天堂大学&lt;/b&gt;大学サッカー"><b>Juntendo</b>University football</span></div>
+</div>
+</div>
+</div>
+</div></section>
+
+<section class="band sand" id="faq"><div class="wrap">
+<div class="sh"><small data-ja="よくある質問">Practical questions</small><div class="big">FAQ</div></div>
+<div class="grid2">
+<div class="svc"><h4 data-ja="セッションは何語ですか？">What language are sessions in?</h4><p data-ja="通訳がつくので、選手も保護者の方も英語で話せます。報告書は英語・日本語・両方から選べます。">Sessions run with an interpreter, so players and parents can talk in English. Reports come in English, Japanese, or both.</p></div>
+<div class="svc"><h4 data-ja="時差はどうなりますか？">How does the time difference work?</h4><p data-ja="日本はアメリカ本土より13〜17時間進んでいます。カリフォルニアの夕方6時は日本の翌日午前11時なので、放課後の夕方がちょうど合います。">Japan is 13 to 17 hours ahead of the mainland US. A 6 pm session in California is 11 am the next day in Japan, so after-school evenings usually work well.</p></div>
+<div class="svc"><h4 data-ja="報告書はいつ届きますか？">When do reports arrive?</h4><p data-ja="毎回のセッションのあと、1日以内に届きます。チェック表は毎週日曜に確認します。">Within one day of every session. The weekly check sheet is reviewed every Sunday.</p></div>
+<div class="svc"><h4 data-ja="セッションの間の連絡は？">How do we stay in touch between sessions?</h4><p data-ja="WhatsAppでいつでもどうぞ。試合の映像、質問、痛みのことなど、1日以内にお返事します。">On WhatsApp. Send match clips, questions or a note about pain at any time, and I reply within a day.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="price"><div class="wrap">
+<div class="sh"><small data-ja="料金">Pricing</small><div class="big">PRICE</div><h3 data-ja="1回ごとの料金です。多くの選手は週2回で受けています。">Pay per session. Most players come twice a week.</h3></div>
+<div class="prices">
+<div class="price"><h4 data-ja="オンライン 1回">Online session</h4><div class="amt">US$150</div><div class="per" data-ja="1回あたり">per session</div><p data-ja="試合映像の分析か、ビデオ通話での練習。終わったら図解の報告書をお送りします。">A match video breakdown or live training on a video call, followed by an illustrated report.</p></div>
+<div class="price main"><h4 data-ja="週2回">Twice a week</h4><div class="amt">US$1,200</div><div class="per" data-ja="月8回あたり">a month, 8 sessions</div><p data-ja="毎日のメニューと日曜のチェックつき。メニューは様子を見て組み直します。">The daily menu and the Sunday check-in come with it, and the menu is rebuilt as you go.</p></div>
+<div class="price"><h4 data-ja="現地での指導">In person</h4><div class="amt" data-ja="要相談">Ask us</div><div class="per" data-ja="日程と移動による">dates and travel vary</div><p data-ja="コーチが現地で指導します。日程と費用は移動によって変わるので、ご相談のうえ決めます。">Training on site with the coach. Dates and costs depend on travel, so we work them out together.</p></div>
+</div>
+</div></section>
+
+<section class="band sand" id="contact"><div class="wrap">
+<div class="sh"><small data-ja="お問い合わせ">Get in touch</small><div class="big">CONTACT</div></div>
+<div class="contact">
+<div>
+<h3 style="font-size:clamp(22px,2.6vw,30px);margin-bottom:14px" data-ja="まずはWhatsAppでご連絡ください。">Start with a message on WhatsApp.</h3>
+<p data-ja="英語でも日本語でもお返事します。時差をふまえて、はじめの面談の時間を決めましょう。">I reply in English or Japanese and set up a first call at a time that works across time zones.</p>
+</div>
+<div class="wa">
+<p style="font-weight:700;margin-bottom:8px" data-ja="最初のメッセージに入れてほしいこと">What to put in your first message</p>
+<ul data-ja="&lt;li&gt;選手のポジションと、いまプレーしているレベル&lt;/li&gt;&lt;li&gt;お住まいの地域（時間を合わせるため）&lt;/li&gt;&lt;li&gt;最近の試合映像のリンク（あれば）&lt;/li&gt;&lt;li&gt;痛みやケガのこと&lt;/li&gt;"><li>The player's position and the level they play at</li><li>Where you live, so we can find a time</li><li>A link to a recent match, if you have one</li><li>Any pain or injuries we should know about</li></ul>
+<a class="btn wab" id="wa" href="#contact" data-ja="WhatsAppで連絡する">Message us on WhatsApp</a>
+<p style="margin:12px 0 0;font-size:15px">WhatsApp: <span style="white-space:nowrap;font-weight:700">+81 80-6266-9160</span></p>
+<p id="note" role="status" data-ja="見本です。WhatsAppの番号はまだ入っていません。">Preview only. The WhatsApp number is not set yet.</p>
+</div>
+</div>
+</div></section>
+
+<footer><div class="wrap">
+<span class="wm"><svg class="pz" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4a2.5 2.5 0 1 1 5 0h4v4a2.5 2.5 0 1 1 0 5v4h-4a2.5 2.5 0 1 0-5 0H4v-4a2.5 2.5 0 1 0 0-5z" fill="#bcad99"/></svg><span>Missing Piece<small>by Rikuto Katsura</small></span></span>
+<span data-ja="Missing Piece · 桂 陸人 · 日本からのオンラインサッカー指導 · © 2026">Missing Piece · Rikuto Katsura · Online football coaching from Japan · © 2026</span>
+</div></footer>
+<a class="float" href="#contact" data-ja="WhatsAppで連絡">WhatsApp us</a>
+
+<script>
+{
+const WA="818062669160";
+const JA={"Scanning":"首振り","Body shape":"体の向き","First touch":"ファーストタッチ","Short passing":"短いパス","Long passing":"長いパス・展開","Carrying / turning":"運ぶ・前を向く","Positioning":"立ち位置","Stopping attacks":"守備で止める","Controlling a high ball (day 3)":"浮き球のトラップ（3日目）","Long kick (day 6)":"ロングキック（6日目）"};
+let lang="en";const L=t=>lang=="ja"&&JA[t]?JA[t]:t;
+const ax=[["Scanning",3],["Body shape",3],["First touch",3],["Short passing",4],["Long passing",4],["Carrying / turning",3],["Positioning",3],["Stopping attacks",3]];
+const s=document.querySelector('#radar svg');
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;const narrow=W<420;const cx=W/2,cy=H/2,R=Math.min(W*(narrow?.26:.3),H*.31);const n=ax.length;
+const pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [cx+Math.cos(a)*R*v/5,cy+Math.sin(a)*R*v/5]};
+let o='';for(let l=1;l<=5;l++)o+=`<polygon points="${ax.map((_,i)=>pt(i,l).join(',')).join(' ')}" fill="none" stroke="#d9dfe0" stroke-width="${l==5?1.5:.8}"/>`;
+ax.forEach((_,i)=>{const [x,y]=pt(i,5);o+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#e3e8e9"/>`});
+o+=`<polygon points="${ax.map((a,i)=>pt(i,a[1]).join(',')).join(' ')}" fill="#00c95c" fill-opacity=".28" stroke="#00a84d" stroke-width="2.5"/>`;
+ax.forEach((a,i)=>{const [x,y]=pt(i,a[1]);o+=`<circle cx="${x}" cy="${y}" r="4" fill="#00a84d"/>`;const [lx,ly]=pt(i,6.3);const anc=Math.abs(lx-cx)<8?'middle':lx>cx?'start':'end';const lab=lang=='ja'?L(a[0]):(narrow?a[0].split(' /')[0]:a[0]);
+o+=`<text x="${lx}" y="${ly}" text-anchor="${anc}" font-size="${narrow?12:13}" font-weight="700" fill="#34454a">${lab}</text><text x="${lx}" y="${ly+16}" text-anchor="${anc}" font-size="14" font-weight="800" fill="#14633a">${a[1]}</text>`});
+s.innerHTML=o};
+const ro=new ResizeObserver(draw);ro.observe(s);
+const wa=document.getElementById('wa');const msg=()=>lang=='ja'?'こんにちは。オンライン指導について相談したいです。':'Hi, I would like to ask about online coaching.';
+const setWa=()=>{if(WA)wa.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg())};setWa();
+wa.addEventListener('click',e=>{if(!WA){e.preventDefault();document.getElementById('note').style.display='block'}});
+const els=[...document.querySelectorAll('[data-ja]')];els.forEach(e=>e.dataset.en=e.innerHTML);
+const lb=document.getElementById('lang');
+const setLang=l=>{lang=l;document.documentElement.lang=l;els.forEach(e=>e.innerHTML=l=='ja'?e.dataset.ja:e.dataset.en);lb.textContent=l=='ja'?'English':'日本語';draw();setWa();try{localStorage.setItem('mp-lang',l)}catch(_){}};
+lb.addEventListener('click',()=>setLang(lang=='ja'?'en':'ja'));
+let saved=null;try{saved=localStorage.getItem('mp-lang')}catch(_){}if(saved=='ja')setLang('ja');
+}
+</script>
+</body>
+</html>
