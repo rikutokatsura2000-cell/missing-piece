@@ -100,7 +100,7 @@ header{position:sticky;top:0;z-index:20;background:var(--char);color:#fff}
 .row .tr span.a{background:var(--g)}
 .row .v{white-space:nowrap;text-align:right;font-weight:700}
 .coach{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.badge{aspect-ratio:4/5;border-radius:8px;background:linear-gradient(160deg,#4a4940,#2a2924);color:#f4efe8;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;position:relative;overflow:hidden}
+.badge{aspect-ratio:4/5;border-radius:8px;background:linear-gradient(to top,rgba(30,29,25,.85),rgba(30,29,25,0) 45%),url(coach.jpg) center/cover,#3a3932;color:#f4efe8;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;position:relative;overflow:hidden}
 .badge .n{position:absolute;right:-10px;top:-30px;font:italic 800 200px/1 Poppins,sans-serif;color:rgba(255,255,255,.07)}
 .badge b{font:italic 800 26px/1.1 Poppins,sans-serif}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:20px}
@@ -197,7 +197,7 @@ html[lang=ja] .fig2{font-family:"Zen Kaku Gothic New",sans-serif;font-style:norm
 .wa li{margin-bottom:6px}
 .btn.wab{background:#25d366;color:#0b3d22;font-size:16px;min-height:52px;padding:12px 28px}
 .float{position:fixed;right:18px;bottom:18px;z-index:30;background:#25d366;color:#0b3d22;border-radius:30px;padding:12px 22px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.2)}
-@media(max-width:900px){.prices{grid-template-columns:minmax(0,1fr)}.herotop,.rep,.case,.contact,.coach{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}.badge{aspect-ratio:auto;min-height:200px}}
+@media(max-width:900px){.prices{grid-template-columns:minmax(0,1fr)}.herotop,.rep,.case,.contact,.coach{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}.badge{max-width:360px}}
 @media(max-width:600px){.hd nav{display:none}.grid2,.steps,.ba,form,.facts{grid-template-columns:minmax(0,1fr)}.care{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) 4.5em}.row .tr{grid-column:1/-1;grid-row:2}.lbl{display:none}.float{left:16px;right:16px;text-align:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ball{display:none}}
 </style>
@@ -345,14 +345,14 @@ html[lang=ja] .fig2{font-family:"Zen Kaku Gothic New",sans-serif;font-style:norm
 <section class="band diag" id="coach"><div class="wrap">
 <div class="sh"><small data-ja="コーチ">Your coach</small><div class="big">COACH</div></div>
 <div class="coach">
-<div class="badge"><span class="n">10</span><b>Rikuto Katsura</b><span data-ja="サッカーコーチ">Football coach</span></div>
+<div class="badge" role="img" aria-label="Rikuto Katsura"><b>Rikuto Katsura</b><span data-ja="サッカーコーチ">Football coach</span></div>
 <div>
 <h3 style="font-size:clamp(22px,2.6vw,30px);margin-bottom:14px" data-ja="プロにはなれなかった。だから、一人ひとりの進路を本気で一緒に考える。">I didn't make it as a pro. That is why I think hard about each player's path.</h3>
-<p data-ja="日本屈指のアカデミーであるサンフレッチェ広島のユースで10番をつけ、U-14からU-18まで世代別の日本代表でプレーしました。久保建英選手、中村敬斗選手と同じ世代です。病気でプロへの道は断念しています。">I wore No. 10 for Sanfrecce Hiroshima's youth team, one of Japan's most respected academies, and played for Japan's national youth teams from U-14 to U-18, in the same generation as Takefusa Kubo and Keito Nakamura. Illness ended my path to the pros.</p>
+<p data-ja="サンフレッチェ広島のユースで10番をつけ、U-14からU-18まで世代別の日本代表でプレーしました。サンフレッチェ広島ユースは、U-18年代の日本一を決める高円宮杯プレミアリーグ ファイナルで3度優勝（2011・2012・2018年、歴代最多タイ）している、日本トップクラスのアカデミーです。久保建英選手、中村敬斗選手と同じ世代です。病気でプロへの道は断念しています。">I wore No. 10 for Sanfrecce Hiroshima's youth team and played for Japan's national youth teams from U-14 to U-18, in the same generation as Takefusa Kubo and Keito Nakamura. Sanfrecce's academy is one of the very best in Japan: it has won the Premier League Final, the national U-18 championship, three times (2011, 2012 and 2018), tied for the most titles of any team. Illness ended my path to the pros.</p>
 <p data-ja="ユースの一番上の景色も、そこから届かなかったときの気持ちも知っています。だから結果の約束はしません。選手がどこで活きるかを一緒に見つけ、サッカー、勉強、その先の進路まで、家族と一緒に考えます。">I know what the top of youth football looks like, and what it feels like when it doesn't work out. So I don't sell a promised result. I help a player find where they fit, and help the family think through football, school and what comes after, together.</p>
 <div class="facts">
 <div><span data-ja="&lt;b&gt;U-14〜U-18&lt;/b&gt;世代別日本代表"><b>U-14 to U-18</b>Japan national youth teams</span></div>
-<div><span data-ja="&lt;b&gt;No. 10&lt;/b&gt;サンフレッチェ広島ユース"><b>No. 10</b>Sanfrecce Hiroshima youth</span></div>
+<div><span data-ja="&lt;b&gt;No. 10&lt;/b&gt;サンフレッチェ広島ユース（U-18日本一3回）"><b>No. 10</b>Sanfrecce Hiroshima youth, 3-time U-18 national champions</span></div>
 <div><span data-ja="&lt;b&gt;同世代&lt;/b&gt;久保選手・中村選手とプレー"><b>Same generation</b>Played alongside Kubo and Nakamura</span></div>
 </div>
 </div>
@@ -376,7 +376,7 @@ html[lang=ja] .fig2{font-family:"Zen Kaku Gothic New",sans-serif;font-style:norm
 <section class="band sand" id="faq"><div class="wrap">
 <div class="sh"><small data-ja="よくある質問">Practical questions</small><div class="big">FAQ</div></div>
 <div class="grid2">
-<div class="svc"><h4 data-ja="セッションは何語ですか？">What language are sessions in?</h4><p data-ja="報告書は英語・日本語・両方から選べます。ご家庭に合う言葉を最初のメッセージで教えてください。それに合わせてセッションの形を決めます。">Reports come in English, Japanese, or both. Tell us in your first message which language works best for your family, and we will set up sessions around it.</p></div>
+<div class="svc"><h4 data-ja="セッションは何語ですか？">What language are sessions in?</h4><p data-ja="セッションは基本的に日本語で行います。ご家庭によっては通訳を付ける場合もあります。報告書は英語・日本語・両方から選べます。ご家庭に合う言葉を最初のメッセージで教えてください。">Sessions are mainly in Japanese. For some families, an interpreter can join. Reports come in English, Japanese, or both. Tell us in your first message which language works best for your family.</p></div>
 <div class="svc"><h4 data-ja="時差はどうなりますか？">How does the time difference work?</h4><p data-ja="日本はアメリカ本土より13〜17時間進んでいます。カリフォルニアの夕方6時は、日本の翌日午前10時か11時（夏時間かどうかで変わります）なので、放課後の夕方がちょうど合います。">Japan is 13 to 17 hours ahead of the mainland US. A 6 pm session in California is 10 or 11 am the next day in Japan, depending on daylight saving time, so after-school evenings usually work well.</p></div>
 <div class="svc"><h4 data-ja="報告書はいつ届きますか？">When do reports arrive?</h4><p data-ja="毎回のセッションのあと、1日以内に届きます。チェック表は毎週日曜に確認します。">Within one day of every session. The weekly check sheet is reviewed every Sunday.</p></div>
 <div class="svc"><h4 data-ja="セッションの間の連絡は？">How do we stay in touch between sessions?</h4><p data-ja="WhatsAppでいつでもどうぞ。試合の映像、質問、痛みのことなど、1日以内にお返事します。">On WhatsApp. Send match clips, questions or a note about pain at any time, and I reply within a day.</p></div>
