@@ -153,6 +153,19 @@ footer .wm{font-size:20px}
 @media(max-width:900px){.story{grid-template-columns:repeat(2,minmax(0,1fr))}.story>div:nth-child(2){border-right:0}.stages,.study{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.story{grid-template-columns:minmax(0,1fr)}.story>div{border-right:0;margin-right:0}}
 @media(min-width:901px){.rep>div:last-child{position:sticky;top:100px}}
+.media{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.mlist{list-style:none;margin:0;padding:0}
+.mlist li{padding:14px 0;border-top:1px solid var(--line)}
+.mlist li:last-child{border-bottom:1px solid var(--line)}
+.mlist a,.mlist b{display:block;font:italic 800 20px/1.3 Poppins,sans-serif;color:var(--ink)}
+.mlist span{font-size:15px;color:var(--mute)}
+.vid{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#1d1c18}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.op{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
+.op h4{font-size:15px;margin:0 0 4px}
+.op p{font-size:15px;margin:0;color:var(--mute)}
+@media(max-width:900px){.media{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.op{grid-template-columns:minmax(0,1fr)}}
 .lang{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6);min-height:40px;padding:6px 14px;font-size:14px}
 .prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .price{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:26px 26px 24px}
@@ -174,7 +187,7 @@ footer .wm{font-size:20px}
 <body>
 <header><div class="hd">
 <a class="wm" href="#"><svg class="pz" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4a2.5 2.5 0 1 1 5 0h4v4a2.5 2.5 0 1 1 0 5v4h-4a2.5 2.5 0 1 0-5 0H4v-4a2.5 2.5 0 1 0 0-5z" fill="#bcad99"/></svg><span>Missing Piece<small>by Rikuto Katsura</small></span></a>
-<nav><a href="#report" data-ja="報告書">Reports</a><a href="#case" data-ja="事例">Case</a><a href="#flow" data-ja="進め方">How it works</a><a href="#coach" data-ja="コーチ">Coach</a><a href="#faq" data-ja="質問">FAQ</a><a href="#price" data-ja="料金">Pricing</a></nav>
+<nav><a href="#report" data-ja="報告書">Reports</a><a href="#case" data-ja="事例">Case</a><a href="#flow" data-ja="進め方">How it works</a><a href="#coach" data-ja="コーチ">Coach</a><a href="#media" data-ja="メディア">Media</a><a href="#faq" data-ja="質問">FAQ</a><a href="#price" data-ja="料金">Pricing</a></nav>
 <button class="btn lang" id="lang" type="button" aria-label="Switch language">日本語</button>
 <a class="btn tan" href="#contact" data-ja="お問い合わせ">Contact</a>
 </div></header>
@@ -191,7 +204,7 @@ footer .wm{font-size:20px}
 </div>
 </div>
 <div class="pitchbox">
-<svg viewBox="0 0 1000 440" role="img" aria-label="Pitch diagram: a holding midfielder stands between two opposing forwards, forms a triangle with the centre-backs, scans before the ball arrives, and plays a firm pass forward and a soft pass back.">
+<svg viewBox="0 0 1000 440" role="img" aria-label="Pitch diagram: a holding midfielder stands between two opposing forwards, forms a triangle with the center-backs, scans before the ball arrives, and plays a firm pass forward and a soft pass back.">
 <defs>
 <pattern id="mow" width="100" height="440" patternUnits="userSpaceOnUse"><rect width="50" height="440" fill="var(--pitch)"/><rect x="50" width="50" height="440" fill="var(--pitch2)"/></pattern>
 <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker>
@@ -218,13 +231,13 @@ footer .wm{font-size:20px}
 <g font-family="Poppins,sans-serif" font-size="17" font-weight="700" fill="#fff" class="lbl">
 <text x="380" y="370" text-anchor="middle" data-ja="相手FW2人の間に立つ">Between the two forwards</text>
 <text x="640" y="118" data-ja="縦は足元へ強く">Firm pass into feet</text>
-<text x="40" y="400" data-ja="CBへ戻すパスは弱く">Soft ball back to the centre-back</text>
+<text x="40" y="400" data-ja="CBへ戻すパスは弱く">Soft ball back to the center-back</text>
 <text x="210" y="70" data-ja="ボールが来る前に首を振る">Check the shoulder before the ball comes</text>
 </g>
 </svg>
 </div>
 <div class="keys">
-<div data-ja="&lt;b&gt;&lt;span class=&quot;dot&quot; style=&quot;background:var(--g)&quot;&gt;&lt;/span&gt;立ち位置&lt;/b&gt;FWの間に立ち、CBと三角形をつくる"><b><span class="dot" style="background:var(--g)"></span>Where you stand</b>Between their forwards, a triangle with your centre-backs</div>
+<div data-ja="&lt;b&gt;&lt;span class=&quot;dot&quot; style=&quot;background:var(--g)&quot;&gt;&lt;/span&gt;立ち位置&lt;/b&gt;FWの間に立ち、CBと三角形をつくる"><b><span class="dot" style="background:var(--g)"></span>Where you stand</b>Between their forwards, a triangle with your center-backs</div>
 <div data-ja="&lt;b&gt;体の向き&lt;/b&gt;ボールと前の両方が見えるように体を開く"><b>Which way you face</b>Body open to the ball and the field ahead</div>
 <div data-ja="&lt;b&gt;何を見たか&lt;/b&gt;首を振るだけでなく、空いていた味方とスペースを言えること"><b>What you saw</b>Not just a head turn: who was free, where the space was</div>
 <div data-ja="&lt;b&gt;パスの強弱&lt;/b&gt;前へは速く、戻すときは弱く"><b>How hard you pass</b>Fast into feet going forward, softer going back</div>
@@ -235,7 +248,7 @@ footer .wm{font-size:20px}
 <div class="sh"><small data-ja="報告書">The report</small><div class="big">REPORT</div><h3 data-ja="毎回のセッションのあとに、これが届きます。">This is what you get after every session.</h3></div>
 <div class="rep">
 <div class="sheet" aria-label="Sample page from a lesson report">
-<div class="top"><span class="pill" data-ja="レッスンレポート · 6日目">Lesson report · Day 6</span><div class="nm">Player A</div><div class="meta" data-ja="約85分 · 現地グラウンド · コーチ 桂 陸人">About 85 min · Local pitch · Coach Rikuto Katsura</div></div>
+<div class="top"><span class="pill" data-ja="レッスンレポート · 6日目">Lesson report · Day 6</span><div class="nm">Player A</div><div class="meta" data-ja="約85分 · 現地グラウンド · コーチ 桂陸人">About 85 min · Local pitch · Coach Rikuto Katsura</div></div>
 <div class="bd">
 <h5 data-ja="今日よくなったこと">What improved today</h5>
 <div class="ba"><div class="bf" data-ja="&lt;i&gt;はじめ&lt;/i&gt;前の日は体を開けず、右へのボールが流れていた。"><i>At first</i>The day before, he didn't open his body, so balls to the right side drifted.</div><div class="af" data-ja="&lt;i&gt;指導のあと&lt;/i&gt;&lt;b&gt;右へのロングパスが届いた&lt;/b&gt;体を開き、落とす場所を決めてから蹴れた。"><i>After coaching</i><b>Long pass to the right reached the target</b>Opened up and picked the landing spot before striking.</div></div>
@@ -253,7 +266,7 @@ footer .wm{font-size:20px}
 </div>
 </div>
 <div>
-<p data-ja="名前を伏せた実際の報告書です。何を見て、何が変わって、今夜何をすればいいのかが分かる。それが決め手になったと言われます。">A real report, with the name removed. Families tell us this is what convinced them: they could see exactly what was looked at, what changed, and what to do tonight.</p>
+<p data-ja="名前を伏せた実際の報告書です。何を見て、何が変わって、今夜何をすればいいのかが分かる。この報告書が決め手になったと、あるご家庭から言われました。">A real report, with the name removed. A family told us this report is what convinced them: they could see exactly what was looked at, what changed, and what to do tonight.</p>
 <ul class="list">
 <li><span data-ja="&lt;b&gt;ビフォー・アフター&lt;/b&gt;練習した要素ごとに、最初どうだったか、指導のあと何が変わったか。"><b>Before and after, side by side</b>Each thing we worked on, written as what happened at first and what changed after coaching.</span></li>
 <li><span data-ja="&lt;b&gt;続いていく点数&lt;/b&gt;2つのレーダーチャートと点数の表を毎回書き足すので、何か月かの伸びが見えます。"><b>Scores that carry over</b>Two radar charts and a score table that grow with each session, so progress is visible over months.</span></li>
@@ -284,9 +297,8 @@ footer .wm{font-size:20px}
 <div class="stages">
 <div class="stage"><em data-ja="ステップ1">Stage 1</em><h4 data-ja="試合映像をオンラインで評価">Match video, assessed online</h4><p data-ja="最近の試合を1〜2本送ってください。はじめの面談で、うまくいっていること、足りないもの、合うポジションをお伝えします。">Send one or two recent matches. On an intro call I go through what I saw: what is working, what is missing, and which position fits.</p></div>
 <div class="stage"><em data-ja="ステップ2">Stage 2</em><h4 data-ja="現地で数日間の集中指導">A few days of intensive coaching on site</h4><p data-ja="必要なときは現地に行き、数日間毎日練習して、毎晩報告書を書きます。日程と費用はご相談のうえ決めます。">When it makes sense, I come to you for several days of daily training, with a report every night. Dates and costs are worked out together.</p></div>
-<div class="stage"><em data-ja="ステップ3">Stage 3</em><h4 data-ja="帰国後はオンラインで週2回">Online follow-up, twice a week</h4><p data-ja="試合映像とビデオ通話のレッスン、毎回の報告書、毎日の自宅メニューと日曜のチェック。公園での測定を月1回くり返します。">Match video and live sessions on video call, a report after each one, a daily home menu and a Sunday check-in. Baseline tests in a park, repeated monthly.</p></div>
+<div class="stage"><em data-ja="ステップ3">Stage 3</em><h4 data-ja="帰国後はオンラインで週2回">Online follow-up, twice a week</h4><p data-ja="試合映像とビデオ通話のレッスン、毎回の報告書、毎日の自宅メニューと日曜のチェック。月に1回、家でできる簡単なチェックをします。">Match video and live sessions on video call, a report after each one, a daily home menu and a Sunday check-in. Once a month, a simple check you can do at home.</p></div>
 </div>
-<div class="tests" aria-label="Baseline tests"><span data-ja="壁当てインステップ（左右）">Instep strikes off a wall, both feet</span><span data-ja="ヘディング">Headers back to target</span><span data-ja="1対1の守備">1v1 defending</span><span data-ja="浮き球のトラップ">Controlling a high ball</span><span data-ja="ロングキック">Long kicks to a target</span><span data-ja="ダイレクトパス">One-touch passes</span><span data-ja="枠内シュート">Shots on target</span><span data-ja="受ける前10秒の首振り回数（試合映像）">Scans in the 10 seconds before receiving, from match video</span></div>
 <div class="grid2" style="margin-top:32px">
 <div class="svc"><h4 data-ja="試合映像の分析">Match video breakdown</h4><p data-ja="プレーが決まった場面で映像を止めます。ボールが来る前にどこに立っていたか、体はどちらを向いていたか、首を振れていたか、パスの強さはどうだったか。守備も同じように見ます。詰める速さ、どちらの足を切ったか、足を出さずに体を入れられたか。">We stop the video where the play was decided. Where were you before the ball arrived, which way was your body facing, did you look over your shoulder, how hard did you hit the pass. Defending gets the same attention: how quickly you close down, which foot you cut off, whether you get your body in or reach in with a leg.</p></div>
 <div class="svc"><h4 data-ja="ビデオ通話でのレッスン">Live lessons on video call</h4><p data-ja="週2回。多くの回は映像を一緒に見ます。家の裏のターフや壁の前にスマホを置いて、練習をその場で見て次の1本で直す回もあります。試合の読み方や、緊張との付き合い方を話す回も入れます。">Twice a week. Most sessions go through your clips together. Some happen with your phone propped up next to the backyard turf or a wall, so I can watch you train and fix things on the next rep. A few are about reading the game and handling nerves.</p></div>
@@ -311,22 +323,36 @@ footer .wm{font-size:20px}
 <div class="badge"><span class="n">10</span><b>Rikuto Katsura</b><span data-ja="サッカーコーチ">Football coach</span></div>
 <div>
 <h3 style="font-size:clamp(22px,2.6vw,30px);margin-bottom:14px" data-ja="プロにはなれなかった。だから、一人ひとりの進路を本気で一緒に考える。">I didn't make it as a pro. That is why I think hard about each player's path.</h3>
-<p data-ja="サンフレッチェ広島のユースで10番をつけ、U-14からU-18まで世代別の日本代表でプレーし、順天堂大学に進みました。病気でプロへの道は断念しています。">I wore No. 10 in Sanfrecce Hiroshima's youth team and played for Japan's national youth teams from U-14 to U-18, then went on to Juntendo University. Illness ended my path to the pros.</p>
+<p data-ja="日本屈指のアカデミーであるサンフレッチェ広島のユースで10番をつけ、U-14からU-18まで世代別の日本代表でプレーしました。久保建英選手、中村敬斗選手と同じ世代です。病気でプロへの道は断念しています。">I wore No. 10 for Sanfrecce Hiroshima's youth team, one of Japan's most respected academies, and played for Japan's national youth teams from U-14 to U-18, in the same generation as Takefusa Kubo and Keito Nakamura. Illness ended my path to the pros.</p>
 <p data-ja="ユースの一番上の景色も、そこから届かなかったときの気持ちも知っています。だから結果の約束はしません。選手がどこで活きるかを一緒に見つけ、サッカー、勉強、その先の進路まで、家族と一緒に考えます。">I know what the top of youth football looks like, and what it feels like when it doesn't work out. So I don't sell a promised result. I help a player find where they fit, and help the family think through football, school and what comes after, together.</p>
 <div class="facts">
 <div><span data-ja="&lt;b&gt;U-14〜U-18&lt;/b&gt;世代別日本代表"><b>U-14 to U-18</b>Japan national youth teams</span></div>
 <div><span data-ja="&lt;b&gt;No. 10&lt;/b&gt;サンフレッチェ広島ユース"><b>No. 10</b>Sanfrecce Hiroshima youth</span></div>
-<div><span data-ja="&lt;b&gt;順天堂大学&lt;/b&gt;大学サッカー"><b>Juntendo</b>University football</span></div>
+<div><span data-ja="&lt;b&gt;同世代&lt;/b&gt;久保選手・中村選手とプレー"><b>Same generation</b>Played alongside Kubo and Nakamura</span></div>
 </div>
 </div>
+</div>
+</div></section>
+
+<section class="band" id="media"><div class="wrap">
+<div class="sh"><small data-ja="掲載・出演">As featured in</small><div class="big">MEDIA</div></div>
+<div class="media">
+<ul class="mlist">
+<li><a href="https://number.bunshun.jp/articles/-/870727">Number</a><span data-ja="日本を代表するスポーツ誌（Web記事）">Japan's leading sports magazine (web feature)</span></li>
+<li><b>Nippon TV</b><span data-ja="指導の様子で出演">Coaching appearances</span></li>
+<li><a href="https://www.chugoku-np.co.jp/articles/-/921872">The Chugoku Shimbun</a><span data-ja="特集記事">Feature article, "The 'vanished genius' has a new goal"</span></li>
+<li><a href="https://youtu.be/CCu3HF7j_N8">Shikujiri Sensei</a><span data-ja="テレビ朝日の人気番組（YouTube）">Popular TV Asahi program (YouTube)</span></li>
+<li><a href="https://youtu.be/xuIB0zMlSvc">Daisuke Nasu's YouTube</a><span data-ja="元・天才たちの「その後」を追う企画">"Where Are Those Geniuses Now?"</span></li>
+</ul>
+<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/xuIB0zMlSvc" title="Daisuke Nasu's YouTube" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 </div>
 </div></section>
 
 <section class="band sand" id="faq"><div class="wrap">
 <div class="sh"><small data-ja="よくある質問">Practical questions</small><div class="big">FAQ</div></div>
 <div class="grid2">
-<div class="svc"><h4 data-ja="セッションは何語ですか？">What language are sessions in?</h4><p data-ja="通訳がつくので、選手も保護者の方も英語で話せます。報告書は英語・日本語・両方から選べます。">Sessions run with an interpreter, so players and parents can talk in English. Reports come in English, Japanese, or both.</p></div>
-<div class="svc"><h4 data-ja="時差はどうなりますか？">How does the time difference work?</h4><p data-ja="日本はアメリカ本土より13〜17時間進んでいます。カリフォルニアの夕方6時は日本の翌日午前11時なので、放課後の夕方がちょうど合います。">Japan is 13 to 17 hours ahead of the mainland US. A 6 pm session in California is 11 am the next day in Japan, so after-school evenings usually work well.</p></div>
+<div class="svc"><h4 data-ja="セッションは何語ですか？">What language are sessions in?</h4><p data-ja="報告書は英語・日本語・両方から選べます。ご家庭に合う言葉を最初のメッセージで教えてください。それに合わせてセッションの形を決めます。">Reports come in English, Japanese, or both. Tell us in your first message which language works best for your family, and we will set up sessions around it.</p></div>
+<div class="svc"><h4 data-ja="時差はどうなりますか？">How does the time difference work?</h4><p data-ja="日本はアメリカ本土より13〜17時間進んでいます。カリフォルニアの夕方6時は、日本の翌日午前10時か11時（夏時間かどうかで変わります）なので、放課後の夕方がちょうど合います。">Japan is 13 to 17 hours ahead of the mainland US. A 6 pm session in California is 10 or 11 am the next day in Japan, depending on daylight saving time, so after-school evenings usually work well.</p></div>
 <div class="svc"><h4 data-ja="報告書はいつ届きますか？">When do reports arrive?</h4><p data-ja="毎回のセッションのあと、1日以内に届きます。チェック表は毎週日曜に確認します。">Within one day of every session. The weekly check sheet is reviewed every Sunday.</p></div>
 <div class="svc"><h4 data-ja="セッションの間の連絡は？">How do we stay in touch between sessions?</h4><p data-ja="WhatsAppでいつでもどうぞ。試合の映像、質問、痛みのことなど、1日以内にお返事します。">On WhatsApp. Send match clips, questions or a note about pain at any time, and I reply within a day.</p></div>
 </div>
@@ -356,11 +382,16 @@ footer .wm{font-size:20px}
 <p id="note" role="status" data-ja="見本です。WhatsAppの番号はまだ入っていません。">Preview only. The WhatsApp number is not set yet.</p>
 </div>
 </div>
+<div class="op">
+<div><h4 data-ja="運営">Operated by</h4><p data-ja="株式会社WiRM（WiRM Inc.）&lt;br&gt;代表：桂陸人">WiRM Inc. (株式会社WiRM)<br>Representative: Rikuto Katsura</p></div>
+<div><h4 data-ja="連絡先">Contact</h4><p>WhatsApp: <span style="white-space:nowrap">+81 80-6266-9160</span></p></div>
+<div><h4 data-ja="キャンセル・返金について">Cancellation and refunds</h4><p data-ja="規定は現在準備中です。お申し込みの前にお問い合わせください。">The policy is being finalized. Please ask us before booking.</p></div>
+</div>
 </div></section>
 
 <footer><div class="wrap">
 <span class="wm"><svg class="pz" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4a2.5 2.5 0 1 1 5 0h4v4a2.5 2.5 0 1 1 0 5v4h-4a2.5 2.5 0 1 0-5 0H4v-4a2.5 2.5 0 1 0 0-5z" fill="#bcad99"/></svg><span>Missing Piece<small>by Rikuto Katsura</small></span></span>
-<span data-ja="Missing Piece · 桂 陸人 · 日本からのオンラインサッカー指導 · © 2026">Missing Piece · Rikuto Katsura · Online football coaching from Japan · © 2026</span>
+<span data-ja="Missing Piece · 運営 株式会社WiRM · 代表 桂陸人 · © 2026">Missing Piece · Operated by WiRM Inc. · Rikuto Katsura · © 2026</span>
 </div></footer>
 <a class="float" href="#contact" data-ja="WhatsAppで連絡">WhatsApp us</a>
 
