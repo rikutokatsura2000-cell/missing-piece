@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" translate="no">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Missing Piece</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -418,7 +419,7 @@ const els=[...document.querySelectorAll('[data-ja]')];els.forEach(e=>e.dataset.e
 const lb=document.getElementById('lang');
 const setLang=l=>{lang=l;document.documentElement.lang=l;els.forEach(e=>e.innerHTML=l=='ja'?e.dataset.ja:e.dataset.en);lb.textContent=l=='ja'?'English':'日本語';draw();setWa();try{localStorage.setItem('mp-lang',l)}catch(_){}};
 lb.addEventListener('click',()=>setLang(lang=='ja'?'en':'ja'));
-let saved=null;try{saved=localStorage.getItem('mp-lang')}catch(_){}if(saved=='ja')setLang('ja');
+let saved=null;try{saved=localStorage.getItem('mp-lang')}catch(_){}if(saved=='ja'||(!saved&&/^ja/i.test(navigator.language||'')))setLang('ja');
 }
 </script>
 </body>
