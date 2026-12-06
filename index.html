@@ -175,6 +175,15 @@ footer .wm{font-size:20px}
 @media(max-width:900px){.pol{grid-template-columns:minmax(0,1fr)}}
 .stmt{background:var(--char);color:#f4efe8}
 .stmt p{margin:0;max-width:34em;font-size:clamp(20px,2.4vw,28px);font-weight:700;line-height:1.6}
+.resg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.res{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px 20px}
+.fig2{font:italic 800 clamp(30px,3.4vw,42px)/1.05 Poppins,"Zen Kaku Gothic New",sans-serif;white-space:nowrap;margin-bottom:8px}
+.gr{display:inline-block;background:var(--char);color:#fff;font-size:12.5px;border-radius:3px;padding:2px 8px;margin-bottom:10px}
+.res h4{font-size:16.5px;line-height:1.45;margin:0 0 6px}
+.res p{font-size:14.5px;color:var(--mute);margin:0}
+html[lang=ja] .fig2{font-family:"Zen Kaku Gothic New",sans-serif;font-style:normal;font-weight:700;font-size:clamp(24px,2.6vw,32px)}
+@media(max-width:900px){.resg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.resg{grid-template-columns:minmax(0,1fr)}}
 .lang{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6);min-height:40px;padding:6px 14px;font-size:14px}
 .prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .price{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:26px 26px 24px}
@@ -196,7 +205,7 @@ footer .wm{font-size:20px}
 <body>
 <header><div class="hd">
 <a class="wm" href="#"><svg class="pz" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4a2.5 2.5 0 1 1 5 0h4v4a2.5 2.5 0 1 1 0 5v4h-4a2.5 2.5 0 1 0-5 0H4v-4a2.5 2.5 0 1 0 0-5z" fill="#bcad99"/></svg><span>Missing Piece<small>by Rikuto Katsura</small></span></a>
-<nav><a href="#report" data-ja="報告書">Reports</a><a href="#case" data-ja="事例">Case</a><a href="#flow" data-ja="進め方">How it works</a><a href="#coach" data-ja="コーチ">Coach</a><a href="#media" data-ja="メディア">Media</a><a href="#faq" data-ja="質問">FAQ</a><a href="#price" data-ja="料金">Pricing</a></nav>
+<nav><a href="#report" data-ja="報告書">Reports</a><a href="#case" data-ja="事例">Case</a><a href="#results" data-ja="実績">Results</a><a href="#flow" data-ja="進め方">How it works</a><a href="#coach" data-ja="コーチ">Coach</a><a href="#media" data-ja="メディア">Media</a><a href="#faq" data-ja="質問">FAQ</a><a href="#price" data-ja="料金">Pricing</a></nav>
 <button class="btn lang" id="lang" type="button" aria-label="Switch language">日本語</button>
 <a class="btn tan" href="#contact" data-ja="お問い合わせ">Contact</a>
 </div></header>
@@ -253,7 +262,7 @@ footer .wm{font-size:20px}
 </div>
 </div></section>
 
-<section class="band stmt"><div class="wrap"><p data-ja="SNSで映えるドリブル技や派手な練習メニューは、ここにはありません。やるのは、一人の選手をじっくり見て、その子に足りない一片を見つけることです。">You won't find flashy dribbling tricks or drills made for social media here. What I do is watch one player closely and find the piece that player is missing.</p></div></section>
+<section class="band stmt"><div class="wrap"><p data-ja="SNSで映えるドリブル技や派手な練習メニューではなく、本質を。一人の選手をじっくり見て、その子に足りない一片を見つけます。">Not flashy dribbling tricks or drills made for social media. The essentials. I watch one player closely and find the piece that player is missing.</p></div></section>
 
 <section class="band diag" id="report"><div class="wrap">
 <div class="sh"><small data-ja="報告書">The report</small><div class="big">REPORT</div><h3 data-ja="毎回のセッションのあとに、これが届きます。">This is what you get after every session.</h3></div>
@@ -298,7 +307,12 @@ footer .wm{font-size:20px}
 </div>
 </div></section>
 
-<section class="band sand slim" id="voices"><div class="wrap voices">
+<section class="band sand" id="results"><div class="wrap">
+<div class="sh"><small data-ja="日本での実績">Results in Japan</small><div class="big">RESULTS</div><h3 data-ja="日本で指導している選手たちです。名前とクラブ名は伏せています。">Players I coach in Japan. Names and clubs are left out.</h3></div>
+<div class="resg"><div class="res"><div class="fig2" data-ja="B → A">B → A</div><span class="gr" data-ja="小2">Grade 2</span><h4 data-ja="Aチームに昇格">Moved up to the A team</h4><p data-ja="ずっとBチームでしたが、Aチームに昇格しました。">He had been in the B team for a long time. He moved up to the A team.</p></div><div class="res"><div class="fig2" data-ja="60人中23人">23 / 60</div><span class="gr" data-ja="小6">Grade 6</span><h4 data-ja="ジュニアユースのセレクションに合格">Passed a junior youth selection</h4><p data-ja="合格は60人中23人。「後悔しないよう全力でやる」と自分で決めて臨み、合格を勝ち取りました。">Only 23 of 60 got through. He decided for himself to give everything so he would have no regrets, and earned his place.</p></div><div class="res"><div class="fig2" data-ja="3回目で合格">3rd try</div><span class="gr" data-ja="小4">Grade 4</span><h4 data-ja="2回落ちて、3回目で合格">Passed an elite selection on the third try</h4><p data-ja="Jクラブのスクール選抜は、数百人から3次選考まで絞られる狭き門。2回落ちて、3回目で合格しました。スペイン式メソッドの選抜にも選ばれ、本人の希望で12月にスペインへ渡ります。">A J.League club's elite school squad, cut down from several hundred players over three rounds. He failed twice and passed on the third. He was also picked for a Spanish coaching program's squad and, at his own wish, travels to Spain in December.</p></div><div class="res"><div class="fig2" data-ja="内定">Offer</div><span class="gr" data-ja="小6">Grade 6</span><h4 data-ja="練習会参加から内定獲得">From a training session to an offer</h4><p data-ja="県1部リーグのジュニアユースの練習会に参加し、内定を獲得。強豪クラブのジュニアユースのセレクションも一次を通過し、二次選考を控えています。">He joined a training session at a junior youth team in a prefecture's top division and was offered a place. He has also passed the first round at a strong club's junior youth selection.</p></div><div class="res"><div class="fig2" data-ja="直接スカウト">Scouted</div><span class="gr" data-ja="中3">Grade 9</span><h4 data-ja="県トレセン選出、監督から直接スカウト">Prefectural squad, scouted by a coach</h4><p data-ja="県トレセンに選ばれ、監督から直接スカウトを受けて、強豪高校の練習に参加しました。">Selected for his prefecture's training center squad, scouted directly by a coach, and invited to train with a strong high school team.</p></div><div class="res"><div class="fig2" data-ja="選出">Selected</div><span class="gr" data-ja="中1">Grade 7</span><h4 data-ja="目標にしていたトレセンに選出">Reached the goal he set</h4><p data-ja="自分で掲げた目標だった、トレセン選抜に選ばれました。">Selection to a regional training center squad was the goal he set for himself. He reached it.</p></div><div class="res"><div class="fig2" data-ja="B → A">B → A</div><span class="gr" data-ja="小4・GK">Grade 4, goalkeeper</span><h4 data-ja="上のチームのゴールを守る">Now in goal for the higher team</h4><p data-ja="目標は「6か月後にBチームのキャプテンか守護神」。守護神の方を達成し、いまは上のチームで出場しています。">His six-month goal was to become captain or first-choice keeper. He moved up and now plays in goal for the higher team.</p></div><div class="res"><div class="fig2" data-ja="兄弟そろって">2 / 2</div><span class="gr" data-ja="小6">Grade 6</span><h4 data-ja="兄弟そろってJ下部組織に合格">Brothers, both into a J.League academy</h4><p data-ja="兄弟そろってJリーグ下部組織のセレクションに合格し、入団しました。">Two brothers both passed a J.League academy selection and joined.</p></div></div>
+</div></section>
+
+<section class="band slim" id="voices"><div class="wrap voices">
 <h4 data-ja="保護者の声">From parents</h4>
 <p data-ja="ご家族の了解をいただいてから掲載します。準備中です。">We are asking families for permission before sharing their words here.</p>
 </div></section>
